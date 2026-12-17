@@ -1,40 +1,40 @@
 feature,importance
-Li Auto_target_lag6,303
-Li Auto_target_rolling_mean_50,290
-Li Auto_target_lag9,270
-Li Auto_target_lag3,262
-Li Auto_target_rolling_std_10,258
-Li Auto_target_lag10,256
-Li Auto_target_lag5,255
-Li Auto_target_lag2,250
-Li Auto_target_rolling_std_5,243
-Li Auto_target_rolling_mean_5,236
-Li Auto_target_lag8,232
-Li Auto_target_lag4,228
-Li Auto_target_rolling_mean_20,226
-Li Auto_target_lag7,215
-Li Auto_target_rolling_mean_10,214
-Li Auto_target_lag1,201
-Li Auto_target_rolling_max_5,179
-Li Auto_target_rolling_min_5,164
-Li Auto_target_rolling_std_50,149
-Li Auto_target_rolling_std_20,138
-day_of_year,133
-Li Auto_target_rolling_min_10,129
-day_of_month,125
-Li Auto_target_rolling_max_10,115
-Li Auto_target_rolling_max_20,102
-Li Auto_target_rolling_min_50,99
-Li Auto_target_rolling_min_20,95
-day_of_week,80
-Li Auto_target_rolling_max_50,72
-week_of_year,44
-month,30
-is_friday,5
-is_monday,1
-is_month_start,1
-quarter,0
-is_month_end,0
+Li Auto_target_lag2,592
+Li Auto_target_rolling_std_10,577
+Li Auto_target_rolling_std_5,568
+Li Auto_target_lag5,566
+Li Auto_target_rolling_mean_50,554
+Li Auto_target_lag9,551
+Li Auto_target_lag8,525
+Li Auto_target_lag4,523
+Li Auto_target_lag3,519
+Li Auto_target_lag10,518
+Li Auto_target_lag6,516
+Li Auto_target_lag7,481
+Li Auto_target_rolling_mean_10,473
+Li Auto_target_rolling_mean_5,472
+Li Auto_target_rolling_mean_20,464
+Li Auto_target_lag1,430
+Li Auto_target_rolling_max_5,407
+Li Auto_target_rolling_std_20,350
+Li Auto_target_rolling_max_10,342
+Li Auto_target_rolling_min_5,341
+Li Auto_target_rolling_std_50,329
+day_of_year,281
+Li Auto_target_rolling_min_10,242
+day_of_month,241
+Li Auto_target_rolling_max_20,229
+Li Auto_target_rolling_min_50,220
+Li Auto_target_rolling_min_20,197
+Li Auto_target_rolling_max_50,187
+day_of_week,151
+week_of_year,99
+month,46
+is_monday,4
+quarter,2
+is_friday,2
+is_month_end,1
+is_month_start,0
 is_quarter_end,0
 is_quarter_start,0
 is_year_end,0
