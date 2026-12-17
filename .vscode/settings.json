@@ -1,5 +1,30 @@
 
 {
-    "python.defaultInterpreterPath": "C:\\Users\\danik\\miniconda3\\python.exe",
-    "python.terminal.activateEnvironment": false
+    "python.terminal.activateEnvironment": false,
+
+    "python.analysis.exclude": [
+        "**/Data",
+        "**/models",
+        "**/results",
+        "**/.git",
+        "**/__pycache__",
+        "**/.ipynb_checkpoints",
+        "**/.cache"
+    ],
+
+    "files.exclude": {
+        "**/__pycache__": true,
+        "**/.ipynb_checkpoints": true,
+        "**/.DS_Store": true
+    },
+
+    "search.exclude": {
+        "**/Data": true,
+        "**/models": true,
+        "**/results": true,
+        "**/.git": true,
+        "**/__pycache__": true,
+        "**/.ipynb_checkpoints": true,
+        "**/.cache": true
+    }
 }
