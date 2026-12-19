@@ -29,9 +29,7 @@ ENV/
 
 # Игнорируем обработанные данные,
 # но сохраняем исходные CSV
-Data/*
-!Data/car_data.csv
-!Data/sneakers_data.csv
+Data/
 
 # ==========================================
 # MODELS
@@ -69,6 +67,7 @@ Thumbs.db
 
 .idea/
 .vscode/
+!.vscode/settings.json
 !.vscode/extensions.json
 !.vscode/launch.json
 
