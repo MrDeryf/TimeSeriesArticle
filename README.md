@@ -24,7 +24,7 @@
 
 ## Порядок файлов
 
-data_exploration.ipynb -> data_preparation.ipynb -> model_train_eval.ipynb -> model_reuslts_comparison.ipynb
+data_exploration.ipynb -> data_preparation.ipynb -> model_train_eval.ipynb -> model_reuslts_comparison.ipynb -> rist_return_analysis.ipynb
 
 ## Выводы
 
