@@ -9,7 +9,8 @@
         "**/.git",
         "**/__pycache__",
         "**/.ipynb_checkpoints",
-        "**/.cache"
+        "**/.cache",
+        "**/.html_notebooks"
     ],
 
     "files.exclude": {
