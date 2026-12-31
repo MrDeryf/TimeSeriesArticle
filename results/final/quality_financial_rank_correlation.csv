@@ -1,0 +1,7 @@
+﻿dataset,protocol,n_models,correlation_defined,spearman_rmse_vs_RAROI,spearman_rmse_vs_relative_return
+car,recursive,7,True,-0.8571428571428573,-0.7500000000000002
+car,walk_forward,7,True,-0.3571428571428572,-0.21428571428571433
+car,zero_shot,1,False,,
+sneakers,recursive,7,True,-0.8928571428571429,-0.8928571428571429
+sneakers,walk_forward,7,True,-0.642857142857143,-0.8571428571428573
+sneakers,zero_shot,1,False,,
