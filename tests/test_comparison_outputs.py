@@ -67,6 +67,9 @@ class ComparisonOutputTests(unittest.TestCase):
         cls.bootstrap = pd.read_csv(
             COMPARISON_DIR / "block_bootstrap_comparisons.csv"
         )
+        cls.bootstrap_sensitivity = pd.read_csv(
+            COMPARISON_DIR / "bootstrap_block_sensitivity.csv"
+        )
         cls.split = pd.read_csv(
             COMPARISON_DIR / "test_split_information.csv",
             parse_dates=["test_start", "test_end"],
@@ -129,6 +132,8 @@ class ComparisonOutputTests(unittest.TestCase):
             "rmse_ratio",
             "rmse_improvement_pct",
             "model_family",
+            "bias_pred_minus_actual",
+            "bias_abs",
         ]:
             self.assertIn(column, self.normalized.columns)
         self.assertTrue(
@@ -140,10 +145,15 @@ class ComparisonOutputTests(unittest.TestCase):
                         "baseline_rmse",
                         "rmse_ratio",
                         "rmse_improvement_pct",
+                        "bias_pred_minus_actual",
+                        "bias_abs",
                     ]
                 ].to_numpy()
             ).all()
         )
+        for column in ["mean_bias", "mean_abs_bias"]:
+            self.assertIn(column, self.leaderboard.columns)
+            self.assertTrue(self.leaderboard[column].notna().all())
 
         expected_leaderboard_rows = (
             len(DATASETS) * 2 * 7 + len(DATASETS) * 1
@@ -206,6 +216,21 @@ class ComparisonOutputTests(unittest.TestCase):
                 rtol=1e-12,
                 atol=1e-12,
             )
+
+        bias_merged = self.normalized.merge(
+            self.metrics[
+                ["dataset", "ticker", "model", "protocol", "bias_pred_minus_actual"]
+            ],
+            on=["dataset", "ticker", "model", "protocol"],
+            suffixes=("_saved", "_recomputed"),
+            validate="one_to_one",
+        )
+        np.testing.assert_allclose(
+            bias_merged["bias_pred_minus_actual_saved"],
+            bias_merged["bias_pred_minus_actual_recomputed"],
+            rtol=1e-12,
+            atol=1e-14,
+        )
 
     def test_best_models_and_protocol_comparison(self):
         self.assertEqual(len(self.best), 18)
@@ -314,6 +339,11 @@ class ComparisonOutputTests(unittest.TestCase):
                 float(np.sqrt(np.mean((actual - predicted) ** 2))),
                 places=9,
             )
+            self.assertAlmostEqual(
+                row["bias_pred_minus_actual"],
+                float(np.mean(predicted - actual)),
+                places=10,
+            )
             self.assertTrue(row["source_files"].endswith("_predictions_all.csv"))
 
     def test_coverage_and_split_contract(self):
@@ -402,6 +432,50 @@ class ComparisonOutputTests(unittest.TestCase):
                 EXPECTED_TEST_SIZES.values()
             ).all()
         )
+
+        for column in [
+            "bootstrap_pvalue",
+            "bootstrap_pvalue_holm",
+            "bootstrap_pvalue_bh",
+            "dm_statistic",
+            "dm_pvalue",
+            "dm_pvalue_holm",
+            "dm_pvalue_bh",
+            "loss_diff_ar1",
+            "loss_diff_ljung_box_pvalue",
+        ]:
+            self.assertIn(column, self.bootstrap.columns)
+        for column in [
+            "bootstrap_pvalue",
+            "bootstrap_pvalue_holm",
+            "bootstrap_pvalue_bh",
+            "dm_pvalue",
+            "dm_pvalue_holm",
+            "dm_pvalue_bh",
+            "loss_diff_ljung_box_pvalue",
+        ]:
+            self.assertTrue(self.bootstrap[column].between(0.0, 1.0).all())
+        self.assertTrue((self.bootstrap["bootstrap_n_resamples"] == 2000).all())
+        self.assertTrue((self.bootstrap["bootstrap_block_length"] == 10).all())
+        self.assertTrue(
+            (
+                self.bootstrap["bootstrap_pvalue_holm"]
+                >= self.bootstrap["bootstrap_pvalue"] - 1e-15
+            ).all()
+        )
+        self.assertTrue(
+            (
+                self.bootstrap["bootstrap_pvalue_bh"]
+                <= self.bootstrap["bootstrap_pvalue_holm"] + 1e-12
+            ).all()
+        )
+        self.assertTrue(
+            (
+                self.bootstrap["dm_pvalue_bh"]
+                <= self.bootstrap["dm_pvalue_holm"] + 1e-12
+            ).all()
+        )
+
         for _, row in self.bootstrap.iterrows():
             if row["ci95_high"] < 0:
                 self.assertIn(row["model_a"], row["interpretation"])
@@ -414,6 +488,25 @@ class ComparisonOutputTests(unittest.TestCase):
                 )
 
         self.assertEqual(len(self.supplementary), 0)
+
+    def test_bootstrap_block_length_sensitivity_appendix(self):
+        sensitivity = self.bootstrap_sensitivity
+        self.assertEqual(len(sensitivity), 1026)
+        self.assertEqual(
+            sensitivity["block_length"].value_counts().to_dict(),
+            {5: 342, 10: 342, 20: 342},
+        )
+        self.assertEqual(
+            sensitivity.duplicated(
+                ["dataset", "ticker", "protocol", "model_a", "model_b", "block_length"]
+            ).sum(),
+            0,
+        )
+        self.assertTrue(sensitivity["ci95_low"].le(sensitivity["ci95_high"]).all())
+        self.assertTrue(
+            sensitivity["ci_stable_difference"].isin([True, False]).all()
+        )
+        self.assertTrue((sensitivity["n_bootstrap"] == 500).all())
 
     def test_figures_and_conclusions(self):
         expected_figures = set()
@@ -446,7 +539,8 @@ class ComparisonOutputTests(unittest.TestCase):
             )
         )
         code_cells = [cell for cell in nb["cells"] if cell["cell_type"] == "code"]
-        self.assertEqual(len(nb["cells"]), 18)
+        self.assertEqual(len(nb["cells"]), 20)
+        self.assertEqual(len(code_cells), 12)
         self.assertEqual(
             [cell.get("execution_count") for cell in code_cells],
             list(range(1, len(code_cells) + 1)),

@@ -1,0 +1,1 @@
+﻿dataset,ticker,model,protocol,forecast_mode,best_params,best_val_rmse,best_val_mae,best_aic,successful_candidates,failed_candidates,n_features,best_epoch,train_time,inference_time,source_file,mae,rmse,smape,directional_accuracy,baseline_mae,baseline_rmse,rmse_improvement_pct,scope,model_family,rmse_ratio,beats_baseline,best_val_loss,lookback,model_id,model_load_time
